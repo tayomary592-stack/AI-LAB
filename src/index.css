@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-navy: #0B1220;
+  --color-on-deep-navy: #F4F7FB;
+  --color-deep-navy-elevated: #151B2A;
+  --color-deep-navy-border: #2A3040;
+  --color-royal-blue: #2563EB;
+  --color-on-royal-blue: #FFFFFF;
+  --color-electric-blue: #3B82F6;
+  --color-on-electric-blue: #1E1E1E;
+  --color-soft-cyan: #22D3EE;
+  --color-on-soft-cyan: #0B1220;
+  --color-gold: #F5B700;
+  --color-on-gold: #0B1220;
+  --color-light-background: #F4F7FB;
+  --color-on-light-background: #0B1220;
+  --color-primary: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1E3A8A;
+  --color-on-primary-container: #F4F7FB;
+  --color-secondary: #3B82F6;
+  --color-on-secondary: #1E1E1E;
+  --color-tertiary: #006877;
+  --color-on-tertiary: #FFFFFF;
+  --color-surface: #0B1220;
+  --color-on-surface: #F4F7FB;
+  --color-surface-variant: #111A2E;
+  --color-on-surface-variant: #C0C6DA;
+  --color-surface-container: #151B2A;
+  --color-on-surface-container: #F4F7FB;
+  --color-outline: #8A90A3;
+  --color-outline-variant: #2A3040;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Red Hat Display", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes nodeFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pulseLine {
+  0%, 100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.hero-node-float {
+  animation: nodeFloat 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-node-float-delayed {
+  animation: nodeFloat 8s ease-in-out 2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-line-pulse {
+  animation: pulseLine 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-node-float,
+  .hero-node-float-delayed,
+  .hero-line-pulse {
+    animation: none;
+  }
+}

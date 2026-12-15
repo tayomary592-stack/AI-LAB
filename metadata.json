@@ -1,0 +1,6 @@
+{
+  "name": "Heartico AI Labs",
+  "description": "Heartico AI Labs is an artificial intelligence and technology company turning ideas into intelligent, practical software solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

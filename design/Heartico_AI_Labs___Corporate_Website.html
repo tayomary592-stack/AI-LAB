@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heartico AI Labs — Turning Ideas Into Intelligent Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="93ca5b0e3a8b4146===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0B1220',
+        'on-deep-navy': '#F4F7FB',
+        'deep-navy-elevated': '#151B2A',
+        'deep-navy-border': '#2A3040',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#1E1E1E',
+        'soft-cyan': '#22D3EE',
+        'on-soft-cyan': '#0B1220',
+        'gold': '#F5B700',
+        'on-gold': '#0B1220',
+        'white': '#FFFFFF',
+        'light-background': '#F4F7FB',
+        'on-light-background': '#0B1220',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#F4F7FB',
+        'secondary': '#3B82F6',
+        'on-secondary': '#1E1E1E',
+        'tertiary': '#006877',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-variant': '#111A2E',
+        'on-surface-variant': '#C0C6DA',
+        'surface-container': '#151B2A',
+        'on-surface-container': '#F4F7FB',
+        'outline': '#8A90A3',
+        'outline-variant': '#2A3040',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes nodeFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-8px) scale(1.06); opacity: 0.85; }
+    }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 0.45; }
+    }
+    .hero-node-float {
+      animation: nodeFloat 6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hero-node-float-delayed {
+      animation: nodeFloat 8s ease-in-out 2s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hero-line-pulse {
+      animation: pulseLine 7s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-node-float, .hero-node-float-delayed, .hero-line-pulse {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-deep-navy border-b border-deep-navy-border">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Geometric Logo + Brand Name -->
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-cyan rounded-DEFAULT">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#151B2A" stroke="#2563EB" stroke-width="1.5"></rect>
+            <path d="M11 10V26M25 10V26M11 18H25" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="11" cy="10" r="2.5" fill="#22D3EE"></circle>
+            <circle cx="25" cy="10" r="2.5" fill="#3B82F6"></circle>
+            <circle cx="18" cy="18" r="2.5" fill="#F5B700"></circle>
+            <circle cx="11" cy="26" r="2.5" fill="#3B82F6"></circle>
+            <circle cx="25" cy="26" r="2.5" fill="#22D3EE"></circle>
+          </svg>
+          <span class="font-headline text-title-md text-on-deep-navy tracking-tight">Heartico <span class="text-soft-cyan">AI Labs</span></span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">Home</a>
+          <a href="#about" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">About Us</a>
+          <a href="#services" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">Services</a>
+          <a href="#projects" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">Projects</a>
+          <a href="#process" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">Our Process</a>
+          <a href="#contact" class="font-label text-label-lg text-on-deep-navy hover:text-soft-cyan transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Desktop Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#hire-us" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-DEFAULT bg-royal-blue text-on-royal-blue font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-cyan">
+            <span data-design-text-token="label-lg">Hire Us</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT border border-deep-navy-border bg-deep-navy-elevated text-on-deep-navy transition-colors duration-state-change hover:border-soft-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-cyan">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-deep-navy-elevated border-t border-deep-navy-border px-page-margin py-gutter-lg">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+          <a href="#home" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">Home</a>
+          <a href="#about" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">About Us</a>
+          <a href="#services" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">Services</a>
+          <a href="#projects" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">Projects</a>
+          <a href="#process" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">Our Process</a>
+          <a href="#contact" class="mobile-nav-link font-label text-label-lg text-on-deep-navy py-1 hover:text-soft-cyan">Contact</a>
+          <a href="#hire-us" class="mobile-nav-link mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-royal-blue text-on-royal-blue font-label text-label-lg">
+            <span data-design-text-token="label-lg">Hire Us</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="relative overflow-hidden bg-deep-navy text-on-deep-navy py-section lg:py-24">
+        <!-- Subtle Animated Background Node Network -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="hero-line-pulse" stroke="#2563EB" stroke-width="1">
+            <line x1="80" y1="120" x2="310" y2="240"></line>
+            <line x1="310" y1="240" x2="560" y2="110"></line>
+            <line x1="310" y1="240" x2="220" y2="520"></line>
+            <line x1="920" y1="90" x2="1180" y2="210"></line>
+            <line x1="1180" y1="210" x2="1360" y2="480"></line>
+            <line x1="920" y1="90" x2="1040" y2="540"></line>
+          </g>
+          <circle class="hero-node-float" cx="80" cy="120" r="4" fill="#22D3EE"></circle>
+          <circle class="hero-node-float-delayed" cx="310" cy="240" r="5" fill="#3B82F6"></circle>
+          <circle class="hero-node-float" cx="560" cy="110" r="3.5" fill="#22D3EE"></circle>
+          <circle class="hero-node-float-delayed" cx="220" cy="520" r="4" fill="#2563EB"></circle>
+          <circle class="hero-node-float" cx="920" cy="90" r="4" fill="#22D3EE"></circle>
+          <circle class="hero-node-float-delayed" cx="1180" cy="210" r="5" fill="#3B82F6"></circle>
+          <circle class="hero-node-float" cx="1360" cy="480" r="4" fill="#F5B700"></circle>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-gold">Artificial Intelligence &amp; Software Engineering</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-deep-navy text-balance">
+              Turning Ideas Into Intelligent Solutions.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              We build innovative AI-powered technologies that help businesses solve problems, improve operations and create new possibilities.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#hire-us" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-DEFAULT bg-royal-blue text-on-royal-blue font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-cyan">
+                <span data-design-text-token="label-lg">Hire Us</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-DEFAULT border border-deep-navy-border bg-deep-navy-elevated text-on-deep-navy font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-soft-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-cyan">
+                <span data-design-text-token="label-lg">Explore Our Services</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-deep-navy-border bg-deep-navy-elevated p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfmCoF3oA2mvkR8M4TmYRY3brDyRKKMYJFdq6NDa6VIXUK0ukwhV9ia5nQZb6Y-SLrRLb97xKdzom900ZBgflSdsbOnX_mS664E4YLtgPkdC50Yo3t4VznIHWXzjSS0aHaFbUw81Euc3tcGz4TMv_Gm2D3n_cW2HitjsEA-LRapaPNGKfZL5n8xqtVzskdiQjzK5rBVjFYz7N35YgPa5bNgYIVg9Q-amumAkE2VjwEjEKezUvBAXbozA" alt="Abstract interconnected digital neural network representing Heartico AI Labs intelligence systems" class="w-full h-72 sm:h-80 lg:h-96 object-cover rounded-md" data-stitch-original-src="0f55ac2bd02035a8===../../images/hero_ai_network.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section id="about" class="bg-surface text-on-surface py-section lg:py-24">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">About Heartico AI Labs</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Engineering Practical Artificial Intelligence for Real-World Impact
+              </h2>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Heartico AI Labs is an artificial intelligence and technology company dedicated to designing and building intelligent software systems. We partner with forward-thinking businesses, organisations, and individuals to transform complex operational and communication challenges into dependable digital products.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                From custom machine learning applications to specialized language translation technologies, our engineering approach balances research-driven innovation with clean, maintainable software delivery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mission, Vision, Commitment -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-variant border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">target</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Our Mission</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                To build accessible, reliable, and intelligent AI software that solves everyday operational bottlenecks, bridges human communication, and empowers organisations to work smarter.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-variant border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Our Vision</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                To become a trusted technology partner recognized for advancing practical AI adoption, inclusive language technology, and purposeful automation across industries.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-variant border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">biotech</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Commitment to Innovation</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                We continuously explore emerging AI architectures and software engineering practices so every solution we deliver is built for long-term clarity, security, and adaptability.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Services Section -->
+      <section id="services" class="bg-surface-variant text-on-surface py-section lg:py-24 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Proposed Service Categories</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Intelligent Capabilities Built Around Your Goals
+              </h2>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              Explore our core AI engineering capabilities. Select any service to start a tailored project enquiry.
+            </p>
+          </div>
+
+          <!-- 7 Services Grid (6 in 3-col + 1 wide featured or 2-col/3-col clean layout) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Service 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AI Software Development</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Developing intelligent software, websites and applications that solve real-world problems.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="AI Software Development" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">translate</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AI-Powered Language Translation</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Building intelligent translation technologies that help people communicate across different languages.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="AI-Powered Language Translation" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AI Chatbots and Virtual Assistants</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Creating intelligent assistants that interact with users and provide useful responses.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="AI Chatbots and Virtual Assistants" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Natural Language Processing</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Developing systems that understand and process human language.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="Natural Language Processing" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">record_voice_over</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voice and Speech AI</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Building technology for speech recognition, voice processing and intelligent communication.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="Voice and Speech AI" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AI Automation</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Helping businesses automate repetitive tasks and improve their workflows.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <a href="#hire-us" data-service-select="AI Automation" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 7 (Full-width span on desktop so no orphan gap) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg p-gutter-lg rounded-md bg-surface border border-outline-variant transition-colors duration-state-change hover:border-royal-blue">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Machine Learning and Data Intelligence</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                    Developing intelligent systems that learn from data, recognise patterns and support decision-making.
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0">
+                <a href="#hire-us" data-service-select="Machine Learning and Data Intelligence" class="service-learn-more inline-flex items-center gap-gutter-xs font-label text-label-lg text-soft-cyan hover:underline">
+                  <span data-design-text-token="label-lg">Learn More</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section id="projects" class="bg-surface text-on-surface py-section lg:py-24">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Featured Projects</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Applied Research &amp; Real-World AI Solutions
+            </h2>
+          </div>
+
+          <!-- Space for Additional Projects -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md border border-dashed border-outline-variant bg-surface flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-DEFAULT bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Additional Case Studies</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Space reserved for upcoming AI software, automation, and NLP deployments.</p>
+              </div>
+            </div>
+            <div class="p-gutter-lg rounded-md border border-dashed border-outline-variant bg-surface flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Build With Heartico AI Labs</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Have an AI initiative in mind? Discuss your requirements with our team.</p>
+              </div>
+              <a href="#hire-us" class="shrink-0 font-label text-label-lg text-soft-cyan hover:underline">Start a Project</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us Section -->
+      <section id="why-us" class="bg-deep-navy text-on-deep-navy py-section lg:py-24">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Why Choose Us</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-deep-navy text-balance">
+              Built on Engineering Rigour and Practical Focus
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="material-symbols-outlined text-title-lg text-gold" aria-hidden="true">lightbulb</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Innovative Thinking</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fresh architectural approaches tailored to modern AI challenges.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="material-symbols-outlined text-title-lg text-gold" aria-hidden="true">hub</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Intelligent Technology</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Purpose-built models, automation, and software engineered to perform.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="material-symbols-outlined text-title-lg text-gold" aria-hidden="true">build</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Practical Problem-Solving</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Technology focused on measurable operational clarity, never complexity for its own sake.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="material-symbols-outlined text-title-lg text-gold" aria-hidden="true">handshake</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Customer-Focused Solutions</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Every engagement aligns directly with your users, workflows, and goals.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-deep-navy-elevated border border-deep-navy-border">
+              <span class="material-symbols-outlined text-title-lg text-gold" aria-hidden="true">verified</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Commitment to Quality</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clean codebases, thorough testing, and dependable post-launch support.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Development Process Section -->
+      <section id="process" class="bg-surface-variant text-on-surface py-section lg:py-24 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Our Development Process</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Five Structured Steps From Concept to Deployment
+            </h2>
+          </div>
+
+          <ol class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+            <li class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">STEP 01</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Project Discovery</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Understanding your problem space, users, data readiness, and technical requirements.</p>
+            </li>
+
+            <li class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">STEP 02</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Planning and Strategy</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Defining the AI architecture, project roadmap, milestones, and delivery scope.</p>
+            </li>
+
+            <li class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">STEP 03</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design and Development</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Crafting intuitive interfaces and engineering the underlying models and software.</p>
+            </li>
+
+            <li class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">STEP 04</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Testing and Deployment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Validating accuracy, performance, and security before launching to production.</p>
+            </li>
+
+            <li class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface border border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">STEP 05</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Support and Improvement</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ongoing monitoring, model refinement, and feature evolution as your needs grow.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Hire Us / Request a Project Section -->
+      <section id="hire-us" class="bg-surface text-on-surface py-section lg:py-24">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Hire Us / Request a Project</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Have an Idea? Let&#39;s Build Something Intelligent.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Tell us about your project, and let&#39;s explore how AI technology can bring your idea to life.
+            </p>
+            <div class="mt-gutter-md p-gutter-lg rounded-md bg-surface-variant border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-soft-cyan" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Clear technical scoping &amp; architecture guidance</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-soft-cyan" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Tailored to businesses, organisations, and founders</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-soft-cyan" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Direct engineering communication from day one</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="project-enquiry-form" class="p-gutter-lg lg:p-gutter-xl rounded-lg bg-surface-variant border border-outline-variant flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- Full Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Full Name</span>
+                  <input id="full-name" name="fullName" type="text" required placeholder="Amaka Okafor" class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+                </label>
+
+                <!-- Email Address -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email Address</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-title-md text-on-surface-variant pointer-events-none">mail</span>
+                    <input id="email-address" name="email" type="email" required inputmode="email" placeholder="amaka@company.com" class="w-full rounded-DEFAULT border border-outline bg-surface pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- Company Name (optional) -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Company Name <span class="text-on-surface-variant font-body text-body-sm">(optional)</span></span>
+                  <input id="company-name" name="company" type="text" placeholder="Your organisation" class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+                </label>
+
+                <!-- Service Required -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Service Required</span>
+                  <select id="service-required" name="service" required class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+                    <option value>Select a service category</option>
+                    <option value="AI Software Development">AI Software Development</option>
+                    <option value="AI-Powered Language Translation">AI-Powered Language Translation</option>
+                    <option value="AI Chatbots and Virtual Assistants">AI Chatbots and Virtual Assistants</option>
+                    <option value="Natural Language Processing">Natural Language Processing</option>
+                    <option value="Voice and Speech AI">Voice and Speech AI</option>
+                    <option value="AI Automation">AI Automation</option>
+                    <option value="Machine Learning and Data Intelligence">Machine Learning and Data Intelligence</option>
+                    <option value="Custom AI Consultation">Custom AI Consultation</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Estimated Budget -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Estimated Budget</span>
+                <select id="estimated-budget" name="budget" required class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value>Select estimated budget range</option>
+                  <option value="Under $5,000">Under $5,000</option>
+                  <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+                  <option value="$15,000 – $35,000">$15,000 – $35,000</option>
+                  <option value="$35,000+">$35,000+</option>
+                  <option value="To be discussed">To be discussed</option>
+                </select>
+              </label>
+
+              <!-- Project Description -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project Description</span>
+                <textarea id="project-description" name="description" rows="4" required placeholder="Describe your goals, target users, and what you would like to build..." class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-primary-container focus:outline-none"></textarea>
+              </label>
+
+              <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-DEFAULT bg-royal-blue text-on-royal-blue font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg">Submit Project Request</span>
+                </button>
+
+                <div id="form-success-banner" class="hidden p-gutter-md rounded-DEFAULT bg-primary-container text-on-primary-container border border-royal-blue">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold">
+                    Thank you. Your project request has been recorded for review, or you can email support@codershost.com directly.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Us Section -->
+      <section id="contact" class="bg-surface-variant text-on-surface py-section border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-cyan">Contact Us</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Direct Support &amp; General Enquiries
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              For further enquiries, contact: <a href="mailto:support@codershost.com" class="text-soft-cyan font-semibold hover:underline">support@codershost.com</a>
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="mailto:support@codershost.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-royal-blue text-on-royal-blue font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Contact Support</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-soft-cyan" aria-hidden="true">call</span>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Phone</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Official phone number placeholder</p>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-soft-cyan" aria-hidden="true">location_on</span>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Office Address</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Official office address placeholder</p>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-soft-cyan" aria-hidden="true">public</span>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Social Media</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Official social links placeholder</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-navy text-on-deep-navy border-t border-deep-navy-border pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <!-- Brand Summary -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="32" height="32" rx="8" fill="#151B2A" stroke="#2563EB" stroke-width="1.5"></rect>
+                <path d="M11 10V26M25 10V26M11 18H25" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="11" cy="10" r="2.5" fill="#22D3EE"></circle>
+                <circle cx="25" cy="10" r="2.5" fill="#3B82F6"></circle>
+                <circle cx="18" cy="18" r="2.5" fill="#22D3EE"></circle>
+              </svg>
+              <span class="font-headline text-title-md text-on-deep-navy">Heartico <span class="text-soft-cyan">AI Labs</span></span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              An artificial intelligence and technology company turning ideas into intelligent, practical software solutions.
+            </p>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-deep-navy">Quick Links</h3>
+            <nav aria-label="Footer navigation" class="flex flex-col gap-gutter-xs">
+              <a href="#home" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Home</a>
+              <a href="#about" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">About Us</a>
+              <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Services</a>
+              <a href="#projects" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Projects</a>
+              <a href="#process" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Our Process</a>
+              <a href="#hire-us" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Hire Us</a>
+            </nav>
+          </div>
+
+          <!-- Services Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-deep-navy">Services</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">AI Software Development</a></li>
+              <li><a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">AI-Powered Language Translation</a></li>
+              <li><a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">AI Chatbots &amp; Virtual Assistants</a></li>
+              <li><a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">Natural Language Processing</a></li>
+              <li><a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-soft-cyan">AI Automation &amp; ML</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Email -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-deep-navy">Contact</h3>
+            <a href="mailto:support@codershost.com" class="font-body text-body-sm text-soft-cyan hover:underline break-all">support@codershost.com</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-deep-navy-border flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Heartico AI Labs. All rights reserved.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+            Turning Ideas Into Intelligent Solutions.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      if (toggleBtn && mobileMenu && menuIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            menuIcon.textContent = 'close';
+          } else {
+            mobileMenu.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          }
+        });
+        var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      var serviceSelect = document.getElementById('service-required');
+      var learnMoreLinks = document.querySelectorAll('.service-learn-more');
+      learnMoreLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var serviceName = link.getAttribute('data-service-select');
+          if (serviceSelect && serviceName) {
+            serviceSelect.value = serviceName;
+          }
+        });
+      });
+
+      var enquiryForm = document.getElementById('project-enquiry-form');
+      var successBanner = document.getElementById('form-success-banner');
+      if (enquiryForm && successBanner) {
+        enquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          successBanner.classList.remove('hidden');
+          enquiryForm.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
